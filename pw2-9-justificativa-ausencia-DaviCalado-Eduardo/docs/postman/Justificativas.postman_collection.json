@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "API - Controle de Justificativas",
+    "description": "Requisições para testar o CRUD e o parecer da secretaria.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar justificativas",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/justificativas"
+      }
+    },
+    {
+      "name": "Buscar justificativa por ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/justificativas/1"
+      }
+    },
+    {
+      "name": "Cadastrar justificativa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matriculaAluno\": \"2026001\",\n  \"motivo\": \"SAUDE\",\n  \"dataInicio\": \"2026-11-20\",\n  \"diasAfastamento\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/justificativas"
+      }
+    },
+    {
+      "name": "Atualizar justificativa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matriculaAluno\": \"2026001\",\n  \"motivo\": \"TRABALHO\",\n  \"dataInicio\": \"2026-11-21\",\n  \"diasAfastamento\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/justificativas/1"
+      }
+    },
+    {
+      "name": "Dar parecer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ACEITO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "http://localhost:8080/api/justificativas/1/parecer"
+      }
+    },
+    {
+      "name": "Excluir justificativa",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/justificativas/1"
+      }
+    }
+  ]
+}
