@@ -1,0 +1,19 @@
+CREATE DATABASE EscolaDB;
+
+USE EscolaDB;
+
+CREATE TABLE justificativa_ausencia (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+
+    matricula_aluno VARCHAR(20) NOT NULL,
+
+    motivo VARCHAR(20) NOT NULL,
+
+    data_inicio DATE NOT NULL,
+
+    dias_afastamento INT NOT NULL,
+
+    data_fim DATE NOT NULL,
+
+    status VARCHAR(20) NOT NULL
+);
